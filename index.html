@@ -39,10 +39,25 @@ h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.6px;margin:0 0 12px;font-wei
 .btn.secondary{background:transparent;border-color:#514044;color:#e9dfe0}
 .btn.secondary:hover{background:#291c1e;border-color:var(--red)}
 .card .btn{margin-top:auto}
-.result-area{margin-top:20px;display:grid;gap:12px}
+.result-area{display:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:22px;z-index:30;animation:fadeIn .18s ease}
+.modal-backdrop.hidden{display:none}
+.result-modal{position:relative;width:min(100%,520px);background:#1b1919;border:1px solid #63363b;border-radius:14px;padding:28px 24px 24px;box-shadow:0 18px 70px rgba(0,0,0,.55);animation:appear .22s ease}
+.modal-close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#aaa;font-size:25px;line-height:1;padding:5px 8px}
+.modal-close:hover{color:#fff}
+.modal-content{display:grid;gap:12px;padding-top:8px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.development{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1c1c1c,#151515);padding:35px}
+.development-clock{width:58px;height:58px;margin-bottom:22px;stroke:var(--red2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.development h1{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
+.development p{margin:0;color:var(--red2);font-size:13px;letter-spacing:2px;text-transform:uppercase}
 .result{border:1px solid #4c3033;background:#1c1718;border-radius:10px;padding:18px 20px;animation:appear .25s ease}
 .result .label{font-size:9px;color:var(--red2);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
 .result p{margin:0;font-size:15px;line-height:1.6;color:#f0e9e8}
+.task-reroll{display:flex;justify-content:center;margin-top:3px}
+.dice-button{width:44px;height:44px;border:1px solid #594044;border-radius:9px;background:#24191b;color:#e7b8bc;display:grid;place-items:center;transition:.2s}
+.dice-button:hover{background:#392024;border-color:var(--red2);color:#fff;transform:rotate(12deg)}
+.dice-button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
 .section-head .lead{margin-bottom:0}
@@ -84,12 +99,12 @@ footer .credit{color:#a39a98;letter-spacing:2px;font-size:10px}
 <header class="topbar">
   <nav class="mode-nav" aria-label="Режимы сайта">
     <button class="mode-button active" data-mode="fate" aria-label="Карта судьбы">
-      <svg viewBox="0 0 24 24"><path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5z"/><path d="m4 5.5 8 3.7 8-3.7M12 9.2V22M8 4l8 3.5"/></svg>
+      <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
       <span class="tooltip">Карта судьбы</span>
     </button>
-    <button class="mode-button" data-mode="generator" aria-label="Генератор событий">
-      <svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3M14 15h2a2 2 0 0 1 2 2"/><path d="m15 4 3 2 3-2"/></svg>
-      <span class="tooltip">Генератор событий</span>
+    <button class="mode-button" data-mode="generator" aria-label="Сим-конструктор">
+      <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3.5 7.5 8.5 5 8.5-5M12 22V12.5"/><circle cx="8" cy="8" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      <span class="tooltip">Сим-конструктор</span>
     </button>
   </nav>
   <div class="brand">SIMS <span>FATE</span><small>BY LANA</small></div>
@@ -99,7 +114,7 @@ footer .credit{color:#a39a98;letter-spacing:2px;font-size:10px}
 <section id="fateMode">
   <div class="eyebrow">Your story, your fate</div>
   <h1>Карта судьбы</h1>
-  <p class="lead">Немного случайности — больше историй. Получи предсказание для себя или два задания, которые внесут разнообразие в жизнь твоей династии.</p>
+  <p class="lead">Немного случайности — больше историй. Получи предсказание для себя или задание, которое внесёт разнообразие в жизнь твоей династии.</p>
   <div class="cards">
     <article class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M9 17.2 8 20h8l-1-2.8M12 3v2M7.5 8.5l2 2 3.5-4M16 11l1.5 1.5"/><path d="M5 5 3.5 3.5M19 5l1.5-1.5"/></svg></div>
@@ -110,7 +125,7 @@ footer .credit{color:#a39a98;letter-spacing:2px;font-size:10px}
     <article class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h3a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1M16 13l2 2 2-2M10 18H7a3 3 0 0 1-3-3v-3"/></svg></div>
       <h2>Задания для династии</h2>
-      <p>Два случайных события, которые тебе предстоит воплотить в своей династии.</p>
+      <p>Одно случайное событие для твоей династии. Если захочешь другое — брось кубик ещё раз.</p>
       <button class="btn" id="tasksBtn">Получить задания</button>
     </article>
   </div>
@@ -119,75 +134,24 @@ footer .credit{color:#a39a98;letter-spacing:2px;font-size:10px}
 
 <section id="generatorMode" class="hidden">
   <div class="eyebrow">Create your sim</div>
-  <div class="section-head">
-    <div><h1>Генератор событий</h1><p class="lead">Собери нового персонажа или найди случайные характеристики для уже созданного сима.</p></div>
-    <button class="btn" id="generateAll">Сгенерировать всё</button>
-  </div>
-  <div class="generator-grid">
-    <div class="panel">
-      <h2>Имя и фамилия</h2>
-      <div class="field">
-        <label>Пол имени</label>
-        <div class="choice-row" id="genderChoices">
-          <button class="choice selected" data-value="female">Женский</button>
-          <button class="choice" data-value="male">Мужской</button>
-          <button class="choice" data-value="unisex">Унисекс</button>
-          <button class="choice" data-value="random">Случайный</button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="nameStyle">Стиль имён</label>
-        <select id="nameStyle">
-          <option value="mixed">Смешанный</option>
-          <option value="slavic">Славянский</option>
-          <option value="english">Английский</option>
-          <option value="french">Французский</option>
-          <option value="italian">Итальянский</option>
-          <option value="spanish">Испанский</option>
-        </select>
-      </div>
-      <div class="output wide"><div class="label">Имя персонажа</div><div class="value empty" id="nameOutput">Здесь появится имя и фамилия</div></div>
-      <div class="actions"><button class="btn" id="generateName">Сгенерировать имя</button></div>
-    </div>
-
-    <div class="panel">
-      <h2>Черты характера</h2>
-      <div class="field">
-        <label for="traitAge">Возрастная категория</label>
-        <select id="traitAge">
-          <option value="infant">Младенец</option>
-          <option value="toddler">Малыш</option>
-          <option value="child">Ребёнок</option>
-          <option value="teen" selected>Подросток</option>
-          <option value="young">Молодой</option>
-          <option value="adult">Взрослый</option>
-          <option value="elder">Пожилой</option>
-        </select>
-      </div>
-      <div class="output wide"><div class="label">Случайные черты</div><div class="value empty" id="traitsOutput">Выбери возраст и нажми «Сгенерировать»</div></div>
-      <div class="actions"><button class="btn" id="generateTraits">Сгенерировать черты</button><button class="btn secondary" id="rerollTrait">Заменить одну</button></div>
-      <div class="helper">Включены черты из базовой игры и дополнений. Подростку выдаются 2 черты, молодому, взрослому и пожилому симу — 3; ребёнку, малышу и младенцу — 1.</div>
-    </div>
-
-    <div class="panel full">
-      <h2>Жизненная цель</h2>
-      <div class="field">
-        <label for="goalAge">Возрастная категория</label>
-        <select id="goalAge">
-          <option value="child">Ребёнок</option>
-          <option value="teen" selected>Подросток</option>
-          <option value="young">Молодой</option>
-          <option value="adult">Взрослый</option>
-          <option value="elder">Пожилой</option>
-        </select>
-      </div>
-      <div class="output wide"><div class="label">Жизненная цель</div><div class="value empty" id="goalOutput">Здесь появится случайная жизненная цель</div></div>
-      <div class="actions"><button class="btn" id="generateGoal">Сгенерировать цель</button><button class="btn secondary" id="rerollGoal">Заменить цель</button></div>
-      <div class="notice">Списки в этой первой версии — базовая подборка для генерации идей. Некоторые названия могут отличаться от локализации игры, а доступность целей зависит от дополнений. Для младенцев и малышей жизненные цели не генерируются.</div>
-    </div>
+  <div class="development">
+    <svg class="development-clock" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="25" r="16"></circle>
+      <path d="M24 15v10l7 4M18 3h12"></path>
+      <path d="M35 8l3 3"></path>
+    </svg>
+    <h1>Сим-конструктор</h1>
+    <p>В разработке</p>
   </div>
 </section>
 </main>
+<div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-label="Результат">
+  <div class="result-modal">
+    <button class="modal-close" id="closeResult" aria-label="Закрыть">×</button>
+    <div class="modal-content" id="modalContent" aria-live="polite"></div>
+  </div>
+</div>
+
 <footer><span>SIMS FATE · BY LANA</span><span class="credit">simsbylana</span><span>MADE FOR SIMMERS</span></footer>
 </div>
 <script>
@@ -203,7 +167,26 @@ const forecasts=[
 "Сегодня ты наконец разберёшь папку модов. Или просто добавишь туда ещё один.",
 "Звёзды советуют не трогать семейное древо. Там и без тебя всё сложно.",
 "Тебя ждёт продуктивный игровой день: один скриншот, три часа позирования и смена причёски.",
-"Сегодня ты вспомнишь про семью, которую создал несколько месяцев назад."
+"Сегодня ты вспомнишь про семью, которую создал несколько месяцев назад.",
+"Твой сим решит поговорить по душам именно тогда, когда ты торопишься закончить игровую сессию.",
+"Неожиданная дружба может начаться с самого обычного визита соседей.",
+"Сегодня кто-то из семьи привлечёт к себе внимание. И, скорее всего, не самым тихим способом.",
+"Тебя ждёт удачный день для строительства. Главное — не перестраивать весь дом с нуля.",
+"Один из симов захочет перемен. Новая причёска — только начало.",
+"Сегодня стоит заглянуть в семейный альбом: там может скрываться сюжет для новой главы.",
+"Твой сим окажется в центре маленькой драмы. Не спеши решать всё за него.",
+"Идеальный день для прогулки по новому городку и случайного знакомства.",
+"Сегодня семейный ужин может закончиться неожиданным признанием.",
+"Похоже, кто-то из персонажей готов к новому этапу жизни. Присмотрись к его желаниям.",
+"Тебе выпадет шанс сделать красивый кадр. Не забудь поставить паузу вовремя.",
+"Сегодня лучше довериться случайности: пусть игра сама подкинет следующий поворот сюжета.",
+"Один старый знакомый может снова появиться в жизни твоего сима.",
+"Звёзды советуют уделить внимание не только главному герою, но и второстепенным персонажам.",
+"Твой сим заслужил выходной. Даже если в очереди дел уже накопилась целая жизнь.",
+"Сегодня самое время исполнить маленькое желание персонажа, которое ты давно откладывал.",
+"В доме назревает перемена. Возможно, пора освободить место для нового поколения.",
+"Неожиданное событие заставит тебя пересмотреть планы на эту семью.",
+"Сегодня удачный день для спонтанного решения. Иногда лучшие истории начинаются без плана."
 ];
 const tasks=[
 "Устрой романтическое свидание для одной из пар династии.",
@@ -225,121 +208,53 @@ const tasks=[
 "Познакомь одного из персонажей с тремя новыми людьми.",
 "Устрой день без работы и обязательств для всей семьи.",
 "Пусть один из симов переедет или начнёт самостоятельную жизнь.",
-"Проведи отдельный день с самым старшим поколением семьи."
+"Проведи отдельный день с самым старшим поколением семьи.",
+"Устрой семейный вечер воспоминаний: пусть каждый взрослый сим расскажет историю из прошлого через игровые события.",
+"Пусть один из персонажей заведёт дружбу с соседом, с которым раньше почти не общался.",
+"Организуй маленькое семейное соревнование — например, кулинарное, спортивное или творческое.",
+"Выбери одного сима и на протяжении игрового дня выполняй только его желания.",
+"Пусть один из персонажей освоит навык, которым никто в семье ещё не занимался.",
+"Устрой неожиданный сюрприз для одного из членов семьи.",
+"Проведи день в городе, где семья ещё почти не бывала.",
+"Пусть один из симов заведёт дневник или коллекцию памятных вещей.",
+"Организуй встречу двух персонажей, которые давно не виделись.",
+"Измени семейную традицию или придумай новую, которую будете повторять каждый праздник.",
+"Пусть один из взрослых симов попробует наладить отношения с родственником.",
+"Устрой тематический вечер: выбери стиль одежды, еду и занятия для всей семьи.",
+"Отправь одного из персонажей на самостоятельную прогулку и позволь ему завести новое знакомство.",
+"Создай для одного из симов уголок мечты — место для его любимого занятия.",
+"Пусть младший член семьи проведёт день с бабушкой, дедушкой или другим старшим родственником.",
+"Устрой двойное свидание для одной пары и их друзей.",
+"Пусть один из персонажей попробует себя в творчестве и создаст что-нибудь своими руками.",
+"Проведи семейный день на природе: прогулка, пикник или активный отдых.",
+"Выбери персонажа, который редко появляется в центре сюжета, и посвяти ему отдельную игровую главу."
 ];
-$("forecastBtn").onclick=()=>{$("fateResults").innerHTML=`<div class="result"><div class="label">Твой прогноз</div><p>${pick(forecasts)}</p></div>`};
-$("tasksBtn").onclick=()=>{let a=pick(tasks),b=pick(tasks.filter(x=>x!==a));$("fateResults").innerHTML=`<div class="result"><div class="label">Задание № 1</div><p>${a}</p></div><div class="result"><div class="label">Задание № 2</div><p>${b}</p></div>`};
+function openResult(content){
+  $("modalContent").innerHTML=content;
+  $("resultModal").classList.remove("hidden");
+}
+function closeResult(){
+  $("resultModal").classList.add("hidden");
+}
+$("forecastBtn").onclick=()=>{
+  openResult(`<div class="result"><div class="label">Твой прогноз</div><p>${pick(forecasts)}</p></div>`);
+};
+function showTask(){
+  const task=pick(tasks);
+  openResult(`<div class="result"><div class="label">Твоё задание</div><p>${task}</p></div><div class="task-reroll"><button class="dice-button" id="rerollTask" aria-label="Сгенерировать другое задание" title="Другое задание"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/></svg></button></div>`);
+  $("rerollTask").onclick=showTask;
+}
+$("tasksBtn").onclick=showTask;
+$("closeResult").onclick=closeResult;
+$("resultModal").onclick=(event)=>{if(event.target===$("resultModal"))closeResult();};
+document.addEventListener("keydown",(event)=>{if(event.key==="Escape")closeResult();});
 
 document.querySelectorAll(".mode-button").forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll(".mode-button").forEach(b=>b.classList.toggle("active",b===btn));
  $("fateMode").classList.toggle("hidden",btn.dataset.mode!=="fate");
  $("generatorMode").classList.toggle("hidden",btn.dataset.mode!=="generator");
+ closeResult();
 }));
-let gender="female";
-$("genderChoices").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
- gender=btn.dataset.value;
- $("genderChoices").querySelectorAll("button").forEach(b=>b.classList.toggle("selected",b===btn));
-});
-const people={
-slavic:{female:["Алиса","Арина","Варвара","Василиса","Вера","Дарья","Ева","Злата","Кира","Лада","Милана","Мирослава","Ника","Полина","София","Таисия"],male:["Артём","Богдан","Вадим","Даниил","Егор","Илья","Кирилл","Лев","Максим","Марк","Матвей","Никита","Роман","Тимофей","Ярослав"],unisex:["Саша","Женя","Валера","Миша"] ,last:["Алексеев","Белов","Волков","Громов","Демидов","Зорин","Иванов","Крылов","Лебедев","Морозов","Орлов","Романов","Соколов","Фролов"]},
-english:{female:["Amelia","Charlotte","Evelyn","Harper","Isla","Lily","Madison","Olivia","Ruby","Violet"],male:["Arthur","Benjamin","Charlie","Ethan","Henry","Jack","Leo","Oliver","Theodore","William"],unisex:["Alex","Avery","Casey","Jamie","Jordan","Riley"],last:["Bennett","Brooks","Carter","Collins","Cooper","Hayes","Morgan","Parker","Reed","Walker"]},
-french:{female:["Amélie","Camille","Chloé","Élise","Inès","Juliette","Louise","Manon","Margot","Sophie"],male:["Adrien","Antoine","Gabriel","Hugo","Jules","Louis","Mathis","Nathan","Noah","Théo"],unisex:["Camille","Dominique","Sacha"],last:["Bernard","Dubois","Fontaine","Laurent","Leroy","Moreau","Petit","Roux","Simon"]},
-italian:{female:["Alessia","Aurora","Bianca","Chiara","Giulia","Isabella","Livia","Sofia","Valentina","Viola"],male:["Alessandro","Andrea","Enzo","Leonardo","Lorenzo","Luca","Matteo","Niccolò","Riccardo","Tommaso"],unisex:["Andrea","Gabriele"],last:["Bianchi","Conti","Costa","De Luca","Esposito","Ferrari","Moretti","Romano","Rossi"]},
-spanish:{female:["Alba","Carmen","Clara","Elena","Lucía","Martina","Noa","Sofía","Valeria","Vega"],male:["Adrián","Alejandro","Daniel","Diego","Hugo","Leo","Mateo","Pablo","Santiago","Thiago"],unisex:["Alex","Cruz","Noa"],last:["Castillo","Cruz","Diaz","Garcia","Lopez","Martin","Moreno","Navarro","Ruiz","Santos"]}
-};
-function makeName(){
- let style=$("nameStyle").value;let pool=style==="mixed"?pick(["slavic","english","french","italian","spanish"]):style;
- let data=people[pool],g=gender==="random"?pick(["female","male","unisex"]):gender;
- let first=pick(data[g]),last=pick(data.last);
- $("nameOutput").classList.remove("empty");$("nameOutput").textContent=first+" "+last;
-}
-$("generateName").onclick=makeName;
-
-const adultTraits=[
-"Амбициозный","Весёлый","Инфантильный","Неуклюжий","Творец","Непредсказуемый","Гений","Угрюмый","Шутник","Требовательный к себе","Вспыльчивый","Любвеобильный","Параноик","Практика ведёт к совершенству","Романтик","Романтически сдержанный","Самоуверенный","Брезгливый","Не любит флирт",
-"Ценитель искусства","Книжный червь","Любитель танцев","Гурман","Гик","Любит природу","Мастер на все руки","Меломан","Сторонник переработки",
-"Активный","Авантюрист","Преследуемый смертью","Дитя островов","Дитя океана","Дитя деревни","Соревновательный","Нарушитель спокойствия","Фриган","Обжора","Зелёный активист","Клептоман","Непереносимость лактозы","Ленивый","Мрачный","Материалист","Мистический","Чистюля","Карьерист","Перфекционист","Любитель ранчо","Скептик","Неряха","Вегетарианец",
-"Любитель животных","Бро","Любитель кошек","Неловкий","Любитель собак","Злой","Семьянин","Щедрый","Добрый","Не любит детей","Любитель лошадей","Идеалист","Душа компании","Ревнивый","Одиночка","Верный","Злой характер","Необязательный","Любопытный","Общительный","Душа вечеринок","Любитель растений","Воспитанный","Самовлюблённый","Хитрый","Сноб","Социально неловкий"
-];
-const childTraits=[
-"Активный","Авантюрист","Любитель животных","Ценитель искусства","Книжный червь","Любитель кошек","Весёлый","Дитя островов","Дитя океана","Дитя деревни","Соревновательный","Творец","Любитель собак","Непредсказуемый","Злой","Гик","Гений","Угрюмый","Обжора","Добрый","Шутник","Зелёный активист","Любитель лошадей","Вспыльчивый","Душа компании","Клептоман","Непереносимость лактозы","Ленивый","Одиночка","Любит природу","Мрачный","Злой характер","Меломан","Чистюля","Общительный","Перфекционист","Любитель растений","Практика ведёт к совершенству","Воспитанный","Сторонник переработки","Самоуверенный","Скептик","Неряха","Брезгливый","Вегетарианец"
-];
-const traits={
-infant:["Спокойный","Осторожный","Эмоциональный","Чуткий","Солнечный","Непоседа"],
-toddler:["Ангельское дитя","Очаровательный","Прилипчивый","Капризный","Независимый","Любознательный","Глупыш","Дикий"],
-child:childTraits,
-teen:adultTraits,
-young:adultTraits,
-adult:adultTraits,
-elder:adultTraits
-};
-const goals={
-child:["Творческий гений","Вундеркинд","Непоседа","Социальная бабочка"],
-teen:["Творческий гений","Вундеркинд","Непоседа","Социальная бабочка","Идеальный ученик"],
-young:["Сказочно богатый","Большая счастливая семья","Родственная душа","Популярный автор","Мастер на все руки","Культурист","Шеф-повар","Барон недвижимости","Мировая знаменитость","Знаток искусства"],
-adult:["Сказочно богатый","Большая счастливая семья","Родственная душа","Популярный автор","Мастер на все руки","Культурист","Шеф-повар","Барон недвижимости","Мировая знаменитость","Знаток искусства"],
-elder:["Сказочно богатый","Большая счастливая семья","Родственная душа","Популярный автор","Мастер на все руки","Культурист","Шеф-повар","Барон недвижимости","Мировая знаменитость","Знаток искусства"]
-};
-
-// Мини-иконки в духе интерфейса The Sims 4: авторские символы, не извлечённые игровые ассеты.
-function iconFor(label, isGoal=false){
- const s=label.toLowerCase();
- let kind="spark";
- if(/люб|романт|семь|добр|верн|ревнив|душа|отнош|социал|друз|дет/.test(s)) kind="heart";
- else if(/твор|искус|худож|писат|автор|музык|танц|книг|гурман|шеф/.test(s)) kind="art";
- else if(/актив|спорт|культур|непосед|авантюр|сорев/.test(s)) kind="bolt";
- else if(/ум|гени|вундер|учен|книж|любозн|знаток/.test(s)) kind="book";
- else if(/богат|карьер|материал|барон|бизнес|работ/.test(s)) kind="crown";
- else if(/природ|растен|живот|собак|кошек|лошад|остров|океан|деревн|эко/.test(s)) kind="leaf";
- else if(/зл|угрюм|мрач|вспыль|парано|скепт|клепто|смерт/.test(s)) kind="moon";
- else if(/чист|нерях|брезг|перфек|требоват/.test(s)) kind="star";
- else if(/малыш|младен|ангель|солнеч|чутк|эмоцион|спокой|осторож/.test(s)) kind="sun";
- else if(/счаст|цель|мечт|популяр|знаменит|слав/.test(s)) kind="diamond";
- const paths={
-  heart:'<path d="M20.5 8.8c0 4.1-8.5 10-8.5 10s-8.5-5.9-8.5-10A4.3 4.3 0 0 1 12 6.4a4.3 4.3 0 0 1 8.5 2.4Z"/>',
-  art:'<path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h1.4A3.5 3.5 0 0 0 21 11.2 8.3 8.3 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="15" cy="7.2" r=".8"/>',
-  bolt:'<path d="m13 2-8 12h6l-1 8 9-13h-6l1-7Z"/>',
-  book:'<path d="M4 5.5A3.5 3.5 0 0 1 7.5 4H20v15H7.5A3.5 3.5 0 0 0 4 22V5.5Z"/><path d="M4 17a3.5 3.5 0 0 1 3.5-3.5H20"/>',
-  crown:'<path d="m3 8 5 4 4-7 4 7 5-4-2 11H5L3 8Z"/><path d="M5 22h14"/>',
-  leaf:'<path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/><path d="M4 21c3-5 7-8 12-11"/>',
-  moon:'<path d="M19.5 15.5A8 8 0 0 1 8.5 4.5 8.5 8.5 0 1 0 19.5 15.5Z"/>',
-  star:'<path d="m12 2 2.8 6.1 6.7.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8L12 2Z"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  diamond:'<path d="m12 2 9 10-9 10L3 12 12 2Z"/><path d="m3 12 18 0M12 2l-3 10 3 10 3-10-3-10Z"/>',
-  spark:'<path d="m12 2 1.8 7.2L21 12l-7.2 1.8L12 21l-1.8-7.2L3 12l7.2-2.8L12 2Z"/>'
- };
- return `<span class="sim-icon ${isGoal?'goal':''}" aria-hidden="true"><svg viewBox="0 0 24 24">${paths[kind]}</svg></span>`;
-}
-function renderSimItems(items,isGoal=false){
- return `<div class="sim-results">${items.map(item=>`<div class="sim-result-item">${iconFor(item,isGoal)}<span>${item}</span></div>`).join("")}</div>`;
-}
-
-let currentTraits=[];
-function showTraits(){
- let age=$("traitAge").value;
- let count=age==="infant"?1:age==="toddler"?1:age==="child"?1:age==="teen"?2:3;
- let list=[...traits[age]];
- currentTraits=[];
- while(currentTraits.length<count&&list.length){let x=pick(list);currentTraits.push(x);list=list.filter(t=>t!==x)}
- $("traitsOutput").classList.remove("empty");$("traitsOutput").innerHTML=renderSimItems(currentTraits);
-}
-function rerollOne(){
- if(!currentTraits.length){showTraits();return}
- let age=$("traitAge").value,available=traits[age].filter(t=>!currentTraits.includes(t));
- if(!available.length)return;
- let i=Math.floor(Math.random()*currentTraits.length);currentTraits[i]=pick(available);
- $("traitsOutput").innerHTML=renderSimItems(currentTraits);
-}
-function showGoal(){
- let age=$("goalAge").value;
- if(!goals[age]){$("goalOutput").classList.remove("empty");$("goalOutput").textContent="Для этой возрастной категории жизненная цель не предусмотрена.";return}
- $("goalOutput").classList.remove("empty");$("goalOutput").innerHTML=renderSimItems([pick(goals[age])],true);
-}
-$("generateTraits").onclick=showTraits;
-$("rerollTrait").onclick=rerollOne;
-$("generateGoal").onclick=showGoal;
-$("rerollGoal").onclick=showGoal;
-$("generateAll").onclick=()=>{makeName();showTraits();showGoal()};
 </script>
 </body>
 </html>
