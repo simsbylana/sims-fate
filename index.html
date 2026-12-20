@@ -52,7 +52,7 @@ h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.6px;margin:0 0 12px;font-wei
 .modal-close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#aaa;font-size:25px;line-height:1;padding:5px 8px}
 .modal-close:hover{color:#fff}
 .modal-content{display:grid;gap:12px;padding-top:8px}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .development{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1c1c1c,#151515);padding:35px}
 .development-clock{width:58px;height:58px;margin-bottom:22px;stroke:var(--red2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .development h1{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
@@ -168,11 +168,49 @@ body.winter-theme #winterSnow{display:block}
 @keyframes snowFall{0%{transform:translate3d(0,-3vh,0) rotate(0)}50%{transform:translate3d(22px,52vh,0) rotate(150deg)}100%{transform:translate3d(-12px,108vh,0) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}body{transition:none}}
 
+
+.sim-collection{width:86%;max-width:320px;border:1px solid var(--line);border-radius:15px;background:var(--panel2);padding:9px 10px;margin:0 auto 13px}
+.sim-collection-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sim-collection-head strong{font-size:11px;font-weight:650;color:var(--soft)}
+.sim-add{flex:0 0 28px;width:28px;height:28px;min-width:28px;padding:0;margin:0;border:1px solid #594044;border-radius:9px;background:#2a191b;color:#f0c5c8;font-family:Arial,sans-serif;font-size:19px;font-weight:400;line-height:28px;text-align:center;display:flex;align-items:center;justify-content:center;appearance:none;-webkit-appearance:none;cursor:pointer;box-sizing:border-box;vertical-align:middle}
+.sim-add:hover{border-color:var(--red2);background:#3a2024}
+.sim-list{max-height:88px;overflow-y:auto;display:grid;gap:5px;padding-right:3px}
+.sim-empty{font-size:10px;color:var(--muted);line-height:1.5;padding:4px 1px}
+.sim-person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 7px;align-items:center;padding:5px 7px;border:1px solid transparent;border-radius:10px;background:rgba(120,100,100,.07)}
+.sim-person.selected{border-color:var(--red);background:rgba(181,45,56,.09)}
+.sim-person-top{display:flex;align-items:center;gap:6px;min-width:0}
+.sim-person-name{border:0;background:none;color:var(--text);font-size:11px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0;cursor:pointer}
+.sim-person-tools{display:flex;gap:3px;opacity:0;transition:opacity .15s}
+.sim-person:hover .sim-person-tools,.sim-person:focus-within .sim-person-tools{opacity:1}
+.sim-tool{border:0;background:transparent;color:var(--muted);font-size:12px;padding:3px 4px;cursor:pointer}
+.sim-tool:hover{color:var(--red2)}
+.sim-age{grid-column:1/-1;width:100%;padding:5px 8px;font-size:10px;border-radius:8px}
+.sim-random{width:100%;margin-top:7px;border:1px solid #514044;border-radius:9px;background:#2a2525;color:#777;padding:7px 10px;font-size:10px;cursor:not-allowed}
+.sim-random:not(:disabled){background:#2a191b;color:#f0dfe0;border-color:var(--red);cursor:pointer}
+.sim-random:not(:disabled):hover{background:#3a2024}
+body.light-theme .sim-collection{background:#faf6f4}
+body.light-theme .sim-add{background:#f8e9e9;color:#a93640;border-color:#e0c3c4}
+body.light-theme .sim-person{background:#f6f0ee}
+body.light-theme .sim-person-name{color:#392f2d}
+body.light-theme .sim-random:not(:disabled){background:#fff0ef;color:#84252d}
+body.winter-theme .sim-collection{background:#14271f;border-color:#355044}
+body.winter-theme .sim-person{background:#1b3328}
+body.winter-theme .sim-person-name{color:#f0f4f1}
+body.winter-theme .sim-add{background:#243e32;border-color:#557565;color:#e4eee8}
+body.winter-theme .sim-random:not(:disabled){background:#243e32;border-color:#557565;color:#e4eee8}
+@media(max-width:700px){.sim-collection{width:100%;max-width:340px}.sim-person-tools{opacity:1}}
+
 @media(max-width:700px){.theme-controls{gap:5px}.theme-toggle{width:38px;height:38px;flex-basis:38px}footer{grid-template-columns:1fr;gap:10px;text-align:center}footer span:last-child{text-align:center}.app{padding:20px 17px 40px}.topbar{margin-bottom:35px}.cards,.generator-grid{grid-template-columns:1fr}.panel.full{grid-column:auto}.section-head{display:block}.section-head .btn{margin-top:17px}.card{min-height:220px}.outputs{grid-template-columns:1fr}.output.wide{grid-column:auto}.brand{font-size:16px;letter-spacing:2px}.mode-nav{gap:7px}}
 
-/* Форма отзывов */
-.feedback-section{max-width:680px;margin:48px auto 0;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.feedback-heading{font-size:17px;font-weight:700;letter-spacing:.3px;margin:0 0 7px}
+/* Компактный вход и всплывающая форма отзывов */
+.feedback-trigger{display:flex;align-items:center;width:min(100%,680px);min-height:42px;margin:48px auto 0;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;text-align:left;transition:border-color .2s,background .2s}
+.feedback-trigger:hover{border-color:var(--red2);background:var(--panel2);color:var(--text)}
+.feedback-backdrop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);animation:fadeIn .18s ease}
+.feedback-backdrop.hidden{display:none}
+.feedback-section{position:relative;width:min(100%,460px);max-height:calc(100vh - 36px);overflow-y:auto;margin:0;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 70px rgba(0,0,0,.45)}
+.feedback-close{position:absolute;right:12px;top:9px;border:0;background:transparent;color:var(--muted);font-size:25px;line-height:1;padding:4px 8px}
+.feedback-close:hover{color:var(--text)}
+.feedback-heading{font-size:17px;font-weight:700;letter-spacing:.3px;margin:0 32px 7px 0}
 .feedback-description{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 20px}
 .feedback-label{display:block;font-size:11px;color:var(--soft);margin:0 0 9px}
 .feedback-stars{display:flex;gap:7px;margin-bottom:19px}
@@ -187,9 +225,30 @@ body.winter-theme #winterSnow{display:block}
 .feedback-status.success{color:#55a879}.feedback-status.error{color:var(--red2)}
 body.light-theme .feedback-section{background:#fff;border-color:var(--line)}
 body.light-theme .feedback-text{background:#fff;color:#292322}
+body.light-theme .feedback-trigger{background:#fff}
 body.winter-theme .feedback-section{background:linear-gradient(145deg,#1c382c,#14271f);border-color:#355044}
 body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#355044}
-@media(max-width:700px){.feedback-section{padding:19px;margin-top:35px}.feedback-stars{gap:5px}.feedback-star{width:39px}}
+body.winter-theme .feedback-trigger{background:#172c23;border-color:#355044}
+@media(max-width:700px){.feedback-section{padding:21px}.feedback-trigger{margin-top:35px}.feedback-stars{gap:5px}.feedback-star{width:39px}}
+
+
+/* Компактное окно добавления сима */
+.sim-add-backdrop{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.58);animation:fadeIn .16s ease}
+.sim-add-backdrop.hidden{display:none}
+.sim-add-dialog{position:relative;width:min(100%,320px);padding:21px 20px 18px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 16px 55px rgba(0,0,0,.38)}
+.sim-add-title{margin:0 28px 13px 0;color:var(--text);font-size:15px;font-weight:650}
+.sim-add-fields{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:7px;align-items:center}
+.sim-add-input,.sim-add-age{display:block;width:100%;min-width:0;min-height:39px;padding:9px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:12px;outline:none}
+.sim-add-input:focus,.sim-add-age:focus{border-color:var(--red2)}
+.sim-add-age:invalid{color:var(--muted)}
+.sim-add-age option{color:var(--text);background:var(--panel)}
+@media(max-width:380px){.sim-add-fields{grid-template-columns:minmax(0,1fr) 108px;gap:5px}.sim-add-input,.sim-add-age{font-size:11px;padding-left:7px;padding-right:7px}}
+.sim-add-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}
+.sim-add-cancel,.sim-add-confirm{min-height:34px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px;cursor:pointer}
+.sim-add-cancel{background:transparent;color:var(--muted)}
+.sim-add-confirm{background:#2a191b;border-color:var(--red);color:#f0dfe0}
+body.light-theme .sim-add-confirm{background:#fff0ef;color:#84252d}
+body.winter-theme .sim-add-confirm{background:#243e32;border-color:#557565;color:#e4eee8}
 
 </style>
 </head>
@@ -221,7 +280,8 @@ body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#
 <section id="fateMode">
   <div class="eyebrow">Your story, your fate</div>
   <h1>Карта судьбы</h1>
-  <p class="lead">Немного случайности — больше историй. Получи предсказание для себя или случайное событие, которое внесёт разнообразие в жизнь твоей династии.</p>
+  <p class="lead">Немного случайности — больше историй. Получи предсказание для себя или случайное событие, которое внесёт разнообразие в
+  жизнь твоей династии.</p>
   <div class="cards">
     <article class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7.5"/><path d="M8.5 17 7.5 20h9L15.5 17M9 20h6M12 2.5v1.5M5.8 5.8l1 1M18.2 5.8l-1 1"/><path d="m9 11 2-2 1.5 1.5L15 8"/></svg></div>
@@ -233,6 +293,11 @@ body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#
       <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 12C8.5 11 6 9.2 6 6.8A3.3 3.3 0 0 1 12 5a3.3 3.3 0 0 1 6 1.8c0 2.4-2.5 4.2-6 5.2Z"/><path d="M12 12c-1-3.5-2.8-6-5.2-6A3.3 3.3 0 0 0 5 12a3.3 3.3 0 0 0 1.8 6c2.4 0 4.2-2.5 5.2-6Z"/><path d="M12 12c1-3.5 2.8-6 5.2-6A3.3 3.3 0 0 1 19 12a3.3 3.3 0 0 1-1.8 6c-2.4 0-4.2-2.5-5.2-6Z"/><path d="M12 12c-3.5 1-6 2.8-6 5.2A3.3 3.3 0 0 0 12 19a3.3 3.3 0 0 0 6-1.8c0-2.4-2.5-4.2-6-5.2ZM12 12c-.2 3.8-.8 7-2.5 9"/></svg></div>
       <h2>Случайные события</h2>
       <p>Одно случайное событие для твоей династии. Если захочешь другое — брось кубик ещё раз.</p>
+      <div class="sim-collection" id="simCollection">
+        <div class="sim-collection-head"><strong>Коллекция симов</strong><button type="button" class="sim-add" id="addSim" aria-label="Добавить персонажа" title="Добавить персонажа">+</button></div>
+        <div class="sim-list" id="simList"><div class="sim-empty">Добавь персонажей, чтобы учитывать их возраст.</div></div>
+        <button type="button" class="sim-random" id="randomSim" disabled title="Для случайного выбора нужно минимум 2 персонажа">Случайный сим</button>
+      </div>
       <button class="btn" id="tasksBtn">Сгенерировать событие</button>
     </article>
   </div>
@@ -260,7 +325,10 @@ body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#
 </div>
 
 
+<button class="feedback-trigger" id="openFeedback" type="button">Оставить отзыв</button>
+<div class="feedback-backdrop hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
 <section class="feedback-section" aria-labelledby="feedbackTitle">
+  <button class="feedback-close" id="closeFeedback" type="button" aria-label="Закрыть">×</button>
   <h2 class="feedback-heading" id="feedbackTitle">Оставить отзыв</h2>
   <p class="feedback-description">Поделись впечатлениями о SIMS FATE — мне важно твоё мнение.</p>
   <form id="feedbackForm">
@@ -278,6 +346,7 @@ body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#
     <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
   </form>
 </section>
+</div>
 
 <footer>
   <span class="footer-brand">SIMS FATE · BY LANA</span>
@@ -294,6 +363,24 @@ body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#
   <span class="footer-note">MADE FOR SIMMERS</span>
 </footer>
 </div>
+
+<div class="sim-add-backdrop hidden" id="simAddModal" role="dialog" aria-modal="true" aria-labelledby="simAddTitle">
+  <form class="sim-add-dialog" id="simAddForm">
+    <h3 class="sim-add-title" id="simAddTitle">Добавить сима</h3>
+    <div class="sim-add-fields">
+      <input class="sim-add-input" id="simAddName" type="text" maxlength="40" placeholder="Имя персонажа" autocomplete="off" required>
+      <select class="sim-add-age" id="simAddAge" required aria-label="Выбрать возраст">
+        <option value="" disabled selected>Выбрать возраст</option>
+        <option value="child">Ребёнок</option>
+        <option value="teen">Подросток</option>
+        <option value="young">Молодой</option>
+        <option value="adult">Взрослый</option>
+      </select>
+    </div>
+    <div class="sim-add-actions"><button class="sim-add-cancel" type="button" id="simAddCancel">Отмена</button><button class="sim-add-confirm" type="submit">Добавить</button></div>
+  </form>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 
@@ -343,58 +430,766 @@ const forecasts=[
 "Пора идти скачивать миллион модов."
 ];
 const tasks=[
-"Устрой семейную фотосессию.",
-"Найди наследнику новое хобби.",
-"Организуй семейный праздник.",
-"Отправь персонажа в путешествие.",
-"Измени интерьер одной комнаты.",
-"Устрой романтическое свидание.",
-"Найди персонажу новую работу.",
-"Заведи домашнего питомца.",
-"Устрой вечеринку-сюрприз.",
-"Запланируй семейный отпуск.",
-"Обнови гардероб одного из персонажей.",
-"Организуй пикник на природе.",
-"Создай для персонажа комнату мечты.",
-"Отправь персонажа на курсы или занятия.",
-"Организуй совместный поход в ресторан.",
-"Найди персонажу нового лучшего друга.",
-"Устрой тематическую вечеринку.",
-"Проведи выходные за городом.",
-"Создай новое семейное фото для стены.",
-"Устрой неожиданный сюрприз одному из членов семьи.",
-"Попробуй заработать деньги необычным способом.",
-"Организуй совместный творческий проект.",
-"Устрой семейное соревнование.",
-"Организуй семейную поездку в незнакомое место.",
-"Устрой персонажу вечеринку с чрезмерно весёлым настроением.",
-"Пусть персонаж попробует новое необычное увлечение.",
-"Организуй романтическую ночь для пары.",
-"Заведи ребёнка.",
-"Устрой развод с разделом имущества.",
-"Создай любовный треугольник.",
-"Пусть персонаж начнёт тайный роман.",
-"Устрой грандиозный скандал на ровном месте.",
-"Потрать семейные деньги на совершенно ненужную покупку.",
-"Пусть персонаж попробует вуху с новым партнёром.",
-"Устрой вечеринку, после которой семье будет что вспомнить.",
-"Напиться на вечеринке.",
-"Заняться вуху.",
-"Развестись с партнёром.",
-"Вернуться к бывшему.",
-"Пора переехать — найди симу новое жильё.",
-"Уволься с работы и попробуй другую карьеру.",
-"Смени причёску и повседневный стиль.",
-"Освой музыкальный инструмент.",
-"Сегодня сим обязан посетить ночной клуб.",
-"Пора сменить партнёра и найти новую любовь.",
-"Организуй пикник для всей семьи.",
-"Выйди замуж и устрой свадьбу.",
-"Усынови ребёнка из приюта.",
-"Устрой уютный вечер с горячим какао и любимыми фильмами.",
-"Пригласи старых друзей на домашние посиделки.",
-"Устрой семейную поездку в родной город основателя династии.",
-"Устрой драку."
+  {
+    "text": "Устрой семейную фотосессию.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Найди наследнику новое хобби.",
+    "ages": [
+      "c",
+      "t"
+    ]
+  },
+  {
+    "text": "Организуй семейный праздник.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Отправь персонажа в путешествие.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Измени интерьер одной комнаты.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой романтическое свидание.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Найди персонажу новую работу.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Заведи домашнего питомца.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой вечеринку-сюрприз.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Запланируй семейный отпуск.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Обнови гардероб одного из персонажей.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Организуй пикник на природе.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Создай для персонажа комнату мечты.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Отправь персонажа на курсы или занятия.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Организуй совместный поход в ресторан.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Найди персонажу нового лучшего друга.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой тематическую вечеринку.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Проведи выходные за городом.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Создай новое семейное фото для стены.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой неожиданный сюрприз одному из членов семьи.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Попробуй заработать деньги необычным способом.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Организуй совместный творческий проект.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой семейное соревнование.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Организуй семейную поездку в незнакомое место.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой персонажу вечеринку с чрезмерно весёлым настроением.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Пусть персонаж попробует новое необычное увлечение.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Организуй романтическую ночь для пары.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Заведи ребёнка.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой развод с разделом имущества.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Создай любовный треугольник.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Пусть персонаж начнёт тайный роман.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой грандиозный скандал на ровном месте.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Потрать семейные деньги на совершенно ненужную покупку.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Пусть персонаж попробует вуху с новым партнёром.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой вечеринку, после которой семье будет что вспомнить.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Напиться на вечеринке.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Заняться вуху.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Развестись с партнёром.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Вернуться к бывшему.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Пора переехать — найди симу новое жильё.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Уволься с работы и попробуй другую карьеру.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Смени причёску и повседневный стиль.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Освой музыкальный инструмент.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Сегодня сим обязан посетить ночной клуб.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Пора сменить партнёра и найти новую любовь.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Выйди замуж и устрой свадьбу.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Усынови ребёнка из приюта.",
+    "ages": [
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой уютный вечер с горячим какао и любимыми фильмами.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Пригласи старых друзей на домашние посиделки.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой семейную поездку в родной город основателя династии.",
+    "ages": [
+      "c",
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой напряжённый конфликт между персонажами без физической драки.",
+    "ages": [
+      "t",
+      "y",
+      "a"
+    ]
+  },
+  {
+    "text": "Устрой ночёвку с друзьями.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Запишись на дополнительные занятия или кружок.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Освой новое творческое увлечение.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Устрой соревнование с братьями и сёстрами.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Проведи день с бабушкой или дедушкой.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Попробуй подружиться с соседом.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Создай тайный клуб с друзьями.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Попроси родителей завести домашнего питомца.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Проведи целый день без гаджетов.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Найди новое любимое место в родном городке.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Сделай подарок кому-нибудь из членов семьи.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Устрой небольшую шалость и постарайся не попасться.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Познакомься с новым одноклассником.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Организуй семейный вечер настольных игр.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Попробуй изменить свой стиль одежды.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Запишись в школьный клуб.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Организуй вечеринку без ведома родителей.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Влюбись в одного из знакомых персонажей.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Попробуй признаться кому-нибудь в симпатии.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Найди себе новое увлечение.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Попробуй стать популярным в школе.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Поссорься с лучшим другом, а затем попробуй помириться.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Организуй школьную фотосессию.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Проведи целый день со своей компанией.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Начни вести личный дневник.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Попробуй заработать первые деньги.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Устрой семейный скандал из-за своих планов.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Познакомься с компанией из другого района.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Организуй поездку с семьёй.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Попробуй стать президентом школьного клуба.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Найди себе соперника в учёбе или творчестве.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Устрой сюрприз для родителей.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Начни заниматься спортом или танцами.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Проведи выходные у родственников.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Попробуй самостоятельно организовать свой день рождения.",
+    "ages": [
+      "t"
+    ]
+  }
+,
+  {
+    "text": "Попробуй освоить необычный творческий навык.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Получи неожиданное приглашение на ночёвку.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Проведи день в роли главного помощника семьи.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Найди нового кумира и начни ему подражать.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Найди друга по необычной переписке и договорись о встрече.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Случайно подслушай разговор взрослых, который изменит твоё мнение о родственнике.",
+    "ages": [
+      "c"
+    ]
+  },
+  {
+    "text": "Попади в любовный треугольник.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Попробуй скрыть от родителей важное решение.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Поссорься с человеком, который тебе нравится.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Узнай, что твой друг давно скрывает от тебя.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Влюбись в лучшего друга и реши, стоит ли признаваться.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Стань причиной ссоры между двумя близкими людьми.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Встреться с человеком из прошлого, которого давно не видел.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Начни тайно переписываться с человеком, которого не одобряют родители.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Узнай, что кто-то из друзей влюблён в тебя.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Поссорься с родителями из-за своего будущего.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Узнай, что твой друг ведёт двойную жизнь в интернете.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Узнай, что человек, которому ты доверял, распускает о тебе слухи.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Узнай, что родители собираются переехать, не посоветовавшись с тобой.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Раскрой семейную тайну, которую от тебя скрывали годами.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Стань причиной распада одной из школьных пар.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Получи сообщение от человека, с которым ты давно прекратил общение.",
+    "ages": [
+      "t"
+    ]
+  },
+  {
+    "text": "Сбежать из дома.",
+    "ages": [
+      "t"
+    ]
+  }
 ];
 function openResult(content){
   $("modalContent").innerHTML=content;
@@ -406,11 +1201,42 @@ function closeResult(){
 $("forecastBtn").onclick=()=>{
   openResult(`<div class="result"><div class="label">Твой прогноз</div><p>${pick(forecasts)}</p></div>`);
 };
+const simStorageKey="sims-fate-collection-v1";
+let sims=[];
+let selectedSimId=null;
+const ageNames={child:"Ребёнок",teen:"Подросток",young:"Молодой",adult:"Взрослый"};
+try{const saved=JSON.parse(localStorage.getItem(simStorageKey)||"[]");if(Array.isArray(saved))sims=saved.filter(x=>x&&typeof x.name==="string"&&ageNames[x.age]);}catch(e){}
+function saveSims(){try{localStorage.setItem(simStorageKey,JSON.stringify(sims));}catch(e){}}
+function esc(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderSims(){
+ const list=$("simList"),random=$("randomSim");
+ if(!sims.length){list.innerHTML='<div class="sim-empty">Добавь персонажей, чтобы учитывать их возраст.</div>';selectedSimId=null;}
+ else{
+  if(!sims.some(x=>x.id===selectedSimId))selectedSimId=sims[0].id;
+  list.innerHTML=sims.map(sim=>`<div class="sim-person ${sim.id===selectedSimId?'selected':''}" data-id="${esc(sim.id)}"><div class="sim-person-top"><button type="button" class="sim-person-name" data-action="select" title="Выбрать персонажа">${esc(sim.name)}</button><div class="sim-person-tools"><button type="button" class="sim-tool" data-action="edit" title="Изменить имя" aria-label="Изменить имя">✎</button><button type="button" class="sim-tool" data-action="delete" title="Удалить персонажа" aria-label="Удалить персонажа">⌫</button></div></div><select class="sim-age" data-action="age" aria-label="Возраст ${esc(sim.name)}">${Object.entries(ageNames).map(([key,label])=>`<option value="${key}" ${sim.age===key?'selected':''}>${label}</option>`).join('')}</select></div>`).join('');
+ }
+ random.disabled=sims.length<2;
+ random.title=sims.length<2?"Для случайного выбора нужно минимум 2 персонажа":"Выбрать случайного персонажа";
+}
+const simAddModal=$("simAddModal"),simAddForm=$("simAddForm"),simAddName=$("simAddName"),simAddAge=$("simAddAge");
+function closeSimAdd(){simAddModal.classList.add("hidden");simAddForm.reset();simAddAge.value="";}
+$("addSim").onclick=()=>{simAddModal.classList.remove("hidden");simAddName.focus();};
+$("simAddCancel").onclick=closeSimAdd;
+simAddModal.addEventListener("click",event=>{if(event.target===simAddModal)closeSimAdd();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!simAddModal.classList.contains("hidden"))closeSimAdd();});
+simAddForm.addEventListener("submit",event=>{event.preventDefault();const name=simAddName.value.trim(),age=simAddAge.value;if(!name){simAddName.focus();return;}if(!age||!ageNames[age]){simAddAge.focus();return;}const sim={id:String(Date.now())+Math.random().toString(16).slice(2),name,age};sims.push(sim);selectedSimId=sim.id;saveSims();renderSims();closeSimAdd();});
+$("simList").addEventListener("click",event=>{const control=event.target.closest("[data-action]");if(!control)return;const row=control.closest(".sim-person");if(!row)return;const sim=sims.find(x=>x.id===row.dataset.id);if(!sim)return;const action=control.dataset.action;if(action==="select"){selectedSimId=sim.id;renderSims();}else if(action==="edit"){const name=prompt("Новое имя персонажа:",sim.name);if(name&&name.trim()){sim.name=name.trim();saveSims();renderSims();}}else if(action==="delete"){sims=sims.filter(x=>x.id!==sim.id);if(selectedSimId===sim.id)selectedSimId=null;saveSims();renderSims();}});
+$("simList").addEventListener("change",event=>{if(event.target.matches('[data-action="age"]')){const row=event.target.closest(".sim-person"),sim=sims.find(x=>x.id===row?.dataset.id);if(sim){sim.age=event.target.value;saveSims();}}});
+$("randomSim").onclick=()=>{if(sims.length<2)return;const pool=sims.filter(x=>x.id!==selectedSimId);selectedSimId=pick(pool).id;renderSims();showTask();};
 function showTask(){
-  const task=pick(tasks);
-  openResult(`<div class="result"><div class="label">Твоё событие</div><p>${task}</p></div><div class="task-reroll"><button class="dice-button" id="rerollTask" aria-label="Сгенерировать другое событие" title="Другое событие"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/></svg></button></div>`);
+  const sim=sims.find(x=>x.id===selectedSimId);
+  const pool=sim?tasks.filter(item=>item.ages.includes(sim.age)):tasks;
+  const task=pick(pool);
+  const label=sim?`Событие для ${esc(sim.name)}`:"Твоё событие";
+  openResult(`<div class="result"><div class="label">${label}</div><p>${esc(task.text)}</p></div><div class="task-reroll"><button class="dice-button" id="rerollTask" aria-label="Сгенерировать другое событие" title="Другое событие"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/></svg></button></div>`);
   $("rerollTask").onclick=showTask;
 }
+renderSims();
 $("tasksBtn").onclick=showTask;
 $("closeResult").onclick=closeResult;
 $("resultModal").onclick=(event)=>{if(event.target===$("resultModal"))closeResult();};
@@ -473,6 +1299,16 @@ document.querySelectorAll(".mode-button").forEach(btn=>btn.addEventListener("cli
 }));
 
 // Отправка анонимных отзывов в Telegram через Cloudflare Worker
+const feedbackModal = $("feedbackModal");
+$("openFeedback")?.addEventListener("click", () => feedbackModal?.classList.remove("hidden"));
+$("closeFeedback")?.addEventListener("click", () => feedbackModal?.classList.add("hidden"));
+feedbackModal?.addEventListener("click", event => {
+  if (event.target === feedbackModal) feedbackModal.classList.add("hidden");
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") feedbackModal?.classList.add("hidden");
+});
+
 const feedbackForm = $("feedbackForm");
 if (feedbackForm) {
   let selectedRating = 0;
