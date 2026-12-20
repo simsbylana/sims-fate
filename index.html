@@ -169,6 +169,28 @@ body.winter-theme #winterSnow{display:block}
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}body{transition:none}}
 
 @media(max-width:700px){.theme-controls{gap:5px}.theme-toggle{width:38px;height:38px;flex-basis:38px}footer{grid-template-columns:1fr;gap:10px;text-align:center}footer span:last-child{text-align:center}.app{padding:20px 17px 40px}.topbar{margin-bottom:35px}.cards,.generator-grid{grid-template-columns:1fr}.panel.full{grid-column:auto}.section-head{display:block}.section-head .btn{margin-top:17px}.card{min-height:220px}.outputs{grid-template-columns:1fr}.output.wide{grid-column:auto}.brand{font-size:16px;letter-spacing:2px}.mode-nav{gap:7px}}
+
+/* Форма отзывов */
+.feedback-section{max-width:680px;margin:48px auto 0;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.feedback-heading{font-size:17px;font-weight:700;letter-spacing:.3px;margin:0 0 7px}
+.feedback-description{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.feedback-label{display:block;font-size:11px;color:var(--soft);margin:0 0 9px}
+.feedback-stars{display:flex;gap:7px;margin-bottom:19px}
+.feedback-star{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:7px;width:42px;height:40px;font-size:22px;transition:.18s}
+.feedback-star:hover,.feedback-star.active{color:var(--red2);border-color:var(--red2);background:color-mix(in srgb,var(--red2) 10%,var(--panel2))}
+.feedback-text{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);padding:12px;font:inherit;font-size:13px;outline:none}
+.feedback-text:focus{border-color:var(--red2)}
+.feedback-submit{margin-top:14px;border:1px solid var(--red);border-radius:7px;background:var(--red);color:white;padding:11px 18px;font-size:12px;transition:.2s}
+.feedback-submit:hover{background:var(--red2);border-color:var(--red2)}
+.feedback-submit:disabled{opacity:.55;cursor:wait}
+.feedback-status{min-height:18px;margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.feedback-status.success{color:#55a879}.feedback-status.error{color:var(--red2)}
+body.light-theme .feedback-section{background:#fff;border-color:var(--line)}
+body.light-theme .feedback-text{background:#fff;color:#292322}
+body.winter-theme .feedback-section{background:linear-gradient(145deg,#1c382c,#14271f);border-color:#355044}
+body.winter-theme .feedback-text{background:#14271f;color:#f0f4f1;border-color:#355044}
+@media(max-width:700px){.feedback-section{padding:19px;margin-top:35px}.feedback-stars{gap:5px}.feedback-star{width:39px}}
+
 </style>
 </head>
 <body>
@@ -236,6 +258,26 @@ body.winter-theme #winterSnow{display:block}
     <div class="modal-content" id="modalContent" aria-live="polite"></div>
   </div>
 </div>
+
+
+<section class="feedback-section" aria-labelledby="feedbackTitle">
+  <h2 class="feedback-heading" id="feedbackTitle">Оставить отзыв</h2>
+  <p class="feedback-description">Поделись впечатлениями о SIMS FATE — мне важно твоё мнение.</p>
+  <form id="feedbackForm">
+    <span class="feedback-label">Оцени сайт</span>
+    <div class="feedback-stars" role="group" aria-label="Оценка от 1 до 5">
+      <button class="feedback-star" type="button" data-rating="1" aria-label="1 звезда" aria-pressed="false">★</button>
+      <button class="feedback-star" type="button" data-rating="2" aria-label="2 звезды" aria-pressed="false">★</button>
+      <button class="feedback-star" type="button" data-rating="3" aria-label="3 звезды" aria-pressed="false">★</button>
+      <button class="feedback-star" type="button" data-rating="4" aria-label="4 звезды" aria-pressed="false">★</button>
+      <button class="feedback-star" type="button" data-rating="5" aria-label="5 звёзд" aria-pressed="false">★</button>
+    </div>
+    <label class="feedback-label" for="feedbackMessage">Твой отзыв</label>
+    <textarea class="feedback-text" id="feedbackMessage" maxlength="1500" placeholder="Напиши, что тебе понравилось или что можно улучшить..." required></textarea>
+    <button class="feedback-submit" id="feedbackSubmit" type="submit">Отправить отзыв</button>
+    <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
 
 <footer>
   <span class="footer-brand">SIMS FATE · BY LANA</span>
@@ -429,6 +471,72 @@ document.querySelectorAll(".mode-button").forEach(btn=>btn.addEventListener("cli
  $("generatorMode").classList.toggle("hidden",btn.dataset.mode!=="generator");
  closeResult();
 }));
+
+// Отправка анонимных отзывов в Telegram через Cloudflare Worker
+const feedbackForm = $("feedbackForm");
+if (feedbackForm) {
+  let selectedRating = 0;
+  const ratingButtons = [...document.querySelectorAll(".feedback-star")];
+  const status = $("feedbackStatus");
+  const submitButton = $("feedbackSubmit");
+
+  ratingButtons.forEach(button => button.addEventListener("click", () => {
+    selectedRating = Number(button.dataset.rating);
+    ratingButtons.forEach(star => {
+      const active = Number(star.dataset.rating) <= selectedRating;
+      star.classList.toggle("active", active);
+      star.setAttribute("aria-pressed", String(Number(star.dataset.rating) === selectedRating));
+    });
+    status.textContent = "";
+    status.className = "feedback-status";
+  }));
+
+  feedbackForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const message = $("feedbackMessage").value.trim();
+    if (!selectedRating) {
+      status.textContent = "Пожалуйста, поставь оценку от 1 до 5 звёзд.";
+      status.className = "feedback-status error";
+      return;
+    }
+    if (!message) {
+      status.textContent = "Напиши, пожалуйста, свой отзыв.";
+      status.className = "feedback-status error";
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Отправляем...";
+    status.textContent = "";
+    status.className = "feedback-status";
+
+    try {
+      const response = await fetch("https://sims-fate-feedback.666lolul.workers.dev/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: selectedRating, message })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || "Не удалось отправить отзыв");
+
+      feedbackForm.reset();
+      selectedRating = 0;
+      ratingButtons.forEach(star => {
+        star.classList.remove("active");
+        star.setAttribute("aria-pressed", "false");
+      });
+      status.textContent = "Спасибо за отзыв! Ваше мнение помогает делать SIMS FATE лучше.";
+      status.className = "feedback-status success";
+    } catch (error) {
+      status.textContent = "Не получилось отправить отзыв. Попробуй ещё раз чуть позже.";
+      status.className = "feedback-status error";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Отправить отзыв";
+    }
+  });
+}
+
 </script>
 </body>
 </html>
