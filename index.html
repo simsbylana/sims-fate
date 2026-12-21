@@ -1230,7 +1230,13 @@ $("simList").addEventListener("change",event=>{if(event.target.matches('[data-ac
 $("randomSim").onclick=()=>{if(sims.length<2)return;const pool=sims.filter(x=>x.id!==selectedSimId);selectedSimId=pick(pool).id;renderSims();showTask();};
 function showTask(){
   const sim=sims.find(x=>x.id===selectedSimId);
-  const pool=sim?tasks.filter(item=>item.ages.includes(sim.age)):tasks;
+  const ageCodes={child:"c",teen:"t",young:"y",adult:"a"};
+  const simAgeCode=sim?ageCodes[sim.age]:null;
+  const pool=sim?tasks.filter(item=>item.ages.includes(simAgeCode)):tasks;
+  if(!pool.length){
+    openResult('<div class="result"><div class="label">Событие</div><p>Для этого возраста пока нет подходящих событий.</p></div>');
+    return;
+  }
   const task=pick(pool);
   const label=sim?`Событие для ${esc(sim.name)}`:"Твоё событие";
   openResult(`<div class="result"><div class="label">${label}</div><p>${esc(task.text)}</p></div><div class="task-reroll"><button class="dice-button" id="rerollTask" aria-label="Сгенерировать другое событие" title="Другое событие"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/></svg></button></div>`);
